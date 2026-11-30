@@ -14,19 +14,21 @@ test("formatLogEntry serializes the level, message, timestamp, and context", () 
 for (const level of ["info", "warn", "error"]) {
   test(`logger.${level} emits a structured JSON entry`, () => {
     let output;
-    const consoleObject = globalThis["console"];
-    const original = consoleObject[level];
-    consoleObject[level] = (line) => {
+    const stream = level === "warn" || level === "error"
+      ? globalThis.process.stderr
+      : globalThis.process.stdout;
+    const original = stream.write;
+    stream.write = (line) => {
       output = line;
     };
 
     try {
       logger[level]("request handled", { status: 200 });
     } finally {
-      consoleObject[level] = original;
+      stream.write = original;
     }
 
-    const entry = JSON.parse(output);
+    const entry = JSON.parse(output.trim());
     assert.equal(entry.level, level);
     assert.equal(entry.message, "request handled");
     assert.deepEqual(entry.context, { status: 200 });
