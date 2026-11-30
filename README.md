@@ -2,6 +2,13 @@
 
 Signal 404 turns a missing page into a recovery point. Search for nearby routes,
 follow the switchboard directory, or patch a signal through the offline cable puzzle.
+## Live Demo
+
+- **Live App:** https://hax-404.vercel.app
+- **Test 404 Routes:**
+  - https://hax-404.vercel.app/docz
+  - https://hax-404.vercel.app/projcts
+  - https://hax-404.vercel.app/this-does-not-exist
 
 ## Local setup
 
@@ -29,8 +36,8 @@ Open any of these paths from the running app:
 Each should return HTTP 404 and the configured security headers. Verify with:
 
 ```bash
-curl -I http://localhost:3000/this-does-not-exist
-curl -I http://localhost:3000/docz
+curl -I https://hax-404.vercel.app/this-does-not-exist
+curl -I https://hax-404.vercel.app/docz
 ```
 
 Check for `HTTP/1.1 404`, `Content-Security-Policy`, `X-Frame-Options: DENY`,
@@ -55,5 +62,5 @@ and `X-Content-Type-Options: nosniff` in both responses.
 ## AI Assistance Disclosure
 
 AI tools assisted with project scaffolding, test generation, and implementation
-review. The author directed the architecture and requirements and directed and
-performed the final verification.
+review. The author directed the architecture, requirements, and verification,
+then performed the final checks.
