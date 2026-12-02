@@ -28,8 +28,7 @@ jobs:
       - uses: SonarSource/sonarqube-scan-action@v5
       env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          
-        with:
+      with:
           args: >
             -Dsonar.projectKey=parasadvvijayparasa-sudo_hax-404
             -Dsonar.organization=parasadvvijayparasa-sudo
