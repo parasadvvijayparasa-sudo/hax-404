@@ -14,21 +14,21 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci --ignore-scripts
-      - run: npm run lint
-      - run: npm test
-      - run: npm run build
-      - uses: SonarSource/sonarqube-scan-action@v5
-      env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-      with:
-          args: >
-            -Dsonar.projectKey=parasadvvijayparasa-sudo_hax-404
-            -Dsonar.organization=parasadvvijayparasa-sudo
+        - uses: actions/checkout@v4
+          with:
+            fetch-depth: 0
+        - uses: actions/setup-node@v4
+          with:
+            node-version: 22
+            cache: npm
+        - run: npm ci --ignore-scripts
+        - run: npm run lint
+        - run: npm test
+        - run: npm run build
+        - uses: SonarSource/sonarqube-scan-action@v5
+          env:
+            SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          with:
+            args: >
+              -Dsonar.projectKey=parasadvvijayparasa-sudo_hax-404
+              -Dsonar.organization=parasadvvijayparasa-sudo
